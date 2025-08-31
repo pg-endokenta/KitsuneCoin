@@ -1,0 +1,260 @@
+openapi: 3.0.3
+info:
+  title: KitsuneCoin API
+  version: 1.0.0
+  description: |
+    Minimal API for KitsuneCoin MVP. Uses cookie-based session auth.
+servers:
+  - url: http://localhost:8000
+    description: Local dev
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+  schemas:
+    UUID:
+      type: string
+      format: uuid
+    Account:
+      type: object
+      properties:
+        id: { $ref: '#/components/schemas/UUID' }
+        kind:
+          type: string
+          enum: [USER, ISSUER]
+        created_at:
+          type: string
+          format: date-time
+    Coin:
+      type: object
+      properties:
+        id: { $ref: '#/components/schemas/UUID' }
+        name: { type: string }
+        supply_cap: { type: integer }
+        issuer_account_id: { $ref: '#/components/schemas/UUID' }
+    Transaction:
+      type: object
+      properties:
+        id: { $ref: '#/components/schemas/UUID' }
+        coin_id: { $ref: '#/components/schemas/UUID' }
+        kind:
+          type: string
+          enum: [MINT, TRANSFER]
+        from_account:
+          nullable: true
+          allOf: [{ $ref: '#/components/schemas/UUID' }]
+        from_name:
+          type: string
+          nullable: true
+        to_account: { $ref: '#/components/schemas/UUID' }
+        to_name: { type: string }
+        amount: { type: integer, minimum: 1 }
+        memo:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+paths:
+  /api/auth/register:
+    post:
+      summary: Register new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password:
+                  type: string
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  uuid: { $ref: '#/components/schemas/UUID' }
+  /api/auth/login:
+    post:
+      summary: Login with UUID and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [uuid, password]
+              properties:
+                uuid: { $ref: '#/components/schemas/UUID' }
+                password: { type: string }
+      responses:
+        '200':
+          description: OK
+  /api/profile:
+    post:
+      security: [{ cookieAuth: [] }]
+      summary: Update display name
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [display_name]
+              properties:
+                display_name: { type: string }
+      responses:
+        '200': { description: OK }
+        '401': { description: Unauthorized }
+  /api/accounts:
+    get:
+      security: [{ cookieAuth: [] }]
+      summary: List accounts where the user is a member
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accounts:
+                    type: array
+                    items: { $ref: '#/components/schemas/Account' }
+        '401': { description: Unauthorized }
+  /api/coins:
+    post:
+      security: [{ cookieAuth: [] }]
+      summary: Create a coin (ISSUER account auto-generated)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  coin: { $ref: '#/components/schemas/Coin' }
+                  issuer_account: { $ref: '#/components/schemas/Account' }
+        '401': { description: Unauthorized }
+  /api/coins/{coin_id}/mint:
+    post:
+      security: [{ cookieAuth: [] }]
+      summary: Mint tokens to the coin's ISSUER account
+      parameters:
+        - in: path
+          name: coin_id
+          required: true
+          schema: { $ref: '#/components/schemas/UUID' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount]
+              properties:
+                amount: { type: integer, minimum: 1 }
+                memo:
+                  type: string
+                  nullable: true
+      responses:
+        '201': { description: Created }
+        '401': { description: Unauthorized }
+        '403': { description: Forbidden }
+  /api/transfer:
+    post:
+      security: [{ cookieAuth: [] }]
+      summary: Transfer tokens between accounts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [coin_id, from_account, to_account, amount]
+              properties:
+                coin_id: { $ref: '#/components/schemas/UUID' }
+                from_account: { $ref: '#/components/schemas/UUID' }
+                to_account: { $ref: '#/components/schemas/UUID' }
+                amount: { type: integer, minimum: 1 }
+                memo:
+                  type: string
+                  nullable: true
+      responses:
+        '201': { description: Created }
+        '401': { description: Unauthorized }
+        '403': { description: Forbidden }
+  /api/wallet:
+    get:
+      security: [{ cookieAuth: [] }]
+      summary: List balances for an account
+      parameters:
+        - in: query
+          name: account_id
+          required: true
+          schema: { $ref: '#/components/schemas/UUID' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  balances:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        coin_id: { $ref: '#/components/schemas/UUID' }
+                        coin__name: { type: string }
+                        balance: { type: integer }
+                        updated_at: { type: string, format: date-time }
+        '401': { description: Unauthorized }
+        '403': { description: Forbidden }
+  /api/transactions:
+    get:
+      security: [{ cookieAuth: [] }]
+      summary: List recent transactions related to an account
+      parameters:
+        - in: query
+          name: account_id
+          required: true
+          schema: { $ref: '#/components/schemas/UUID' }
+        - in: query
+          name: limit
+          required: false
+          schema:
+            type: integer
+            default: 50
+            minimum: 1
+            maximum: 200
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  transactions:
+                    type: array
+                    items: { $ref: '#/components/schemas/Transaction' }
+        '401': { description: Unauthorized }
+        '403': { description: Forbidden }

@@ -1,0 +1,116 @@
+{% extends 'web/base.html' %}
+{% load i18n %}
+{% block content %}
+<h2 class="text-2xl font-semibold mb-4">{% trans "Home" %}</h2>
+<div class="mb-6">
+  <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow">
+    <form method="get" action="/" class="flex flex-wrap items-center gap-3">
+      <label class="text-sm text-gray-700 dark:text-gray-300">{% trans "Account" %}</label>
+      <select name="account_id" onchange="this.form.submit()" class="rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+        {% for a in accounts %}
+          <option value="{{ a.id }}" {% if current and a.id == current.id %}selected{% endif %}>
+            {{ a.kind }} - {{ a.id }}
+          </option>
+        {% endfor %}
+      </select>
+      <div class="ml-auto flex items-center gap-3">
+        <a href="{% url 'web:transfer' %}{% if current %}?from_account={{ current.id }}{% endif %}" class="inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500">{% trans "Transfer" %}</a>
+        {% if current and current.kind == 'ISSUER' %}
+          <a href="/mint/{{ current.issued_coin.id }}" class="inline-flex items-center rounded-md bg-emerald-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-500">{% trans "Mint" %}</a>
+        {% endif %}
+      </div>
+    </form>
+    <div class="mt-2 text-xs text-gray-500 dark:text-gray-400">{% trans "Tip: switch accounts to view different balances." %}</div>
+  </div>
+</div>
+
+{% if current %}
+  <h3 class="text-lg font-semibold mb-2">{% trans "Balances" %}</h3>
+  <!-- Cards on small screens -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {% for b in balances %}
+      <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4 shadow">
+        <div class="text-sm text-gray-500 dark:text-gray-400">{{ b.coin.name }}</div>
+        <div class="mt-1 text-2xl font-semibold">{{ b.balance }}</div>
+        <div class="mt-2 flex items-center justify-between text-xs">
+          <span class="font-mono text-gray-500">{{ b.coin.id }}</span>
+          {% if current %}
+          <a href="{% url 'web:transfer' %}?from_account={{ current.id }}&coin_id={{ b.coin.id }}" class="text-indigo-600 hover:text-indigo-500">{% trans "Send" %}</a>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <div class="text-sm text-gray-500 dark:text-gray-400">{% trans "No balances yet" %}</div>
+    {% endfor %}
+  </div>
+  <!-- Table on large screens -->
+  <div class="hidden lg:block mt-4 overflow-x-auto rounded-md ring-1 ring-gray-200 dark:ring-gray-700">
+    <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 text-sm">
+      <thead class="bg-gray-50 dark:bg-gray-800">
+        <tr>
+          <th class="px-3 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">{% trans "Name" %}</th>
+          <th class="px-3 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">{% trans "Coin ID" %}</th>
+          <th class="px-3 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">{% trans "Balance" %}</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-800 bg-white dark:bg-gray-900">
+        {% for b in balances %}
+        <tr>
+          <td class="px-3 py-2">{{ b.coin.name }}</td>
+          <td class="px-3 py-2 font-mono text-xs">{{ b.coin.id }}</td>
+          <td class="px-3 py-2">{{ b.balance }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="text-lg font-semibold mt-6 mb-2">{% trans "Recent Transactions" %}</h3>
+  <div class="overflow-x-auto rounded-md ring-1 ring-gray-200 dark:ring-gray-700">
+    <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 text-sm">
+      <thead class="bg-gray-50 dark:bg-gray-800">
+        <tr>
+          <th class="px-3 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">{% trans "Kind" %}</th>
+          <th class="px-3 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">{% trans "Coin" %}</th>
+          <th class="px-3 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">{% trans "From" %}</th>
+          <th class="px-3 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">{% trans "To" %}</th>
+          <th class="px-3 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">{% trans "Amount" %}</th>
+          <th class="px-3 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">{% trans "Memo" %}</th>
+          <th class="px-3 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">{% trans "Time" %}</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-800 bg-white dark:bg-gray-900">
+        {% for t in transactions %}
+        <tr>
+          <td class="px-3 py-2">{{ t.kind }}</td>
+          <td class="px-3 py-2">{{ t.coin.name }}</td>
+          <td class="px-3 py-2">
+            {% if t.from_account %}
+              <div class="text-sm">{{ t.from_name }}</div>
+              <div class="font-mono text-[11px] text-gray-500">{{ t.from_account.id }}</div>
+            {% else %}-{% endif %}
+          </td>
+          <td class="px-3 py-2">
+            <div class="text-sm">{{ t.to_name }}</div>
+            <div class="font-mono text-[11px] text-gray-500">{{ t.to_account.id }}</div>
+          </td>
+          <td class="px-3 py-2">{{ t.amount }}</td>
+          <td class="px-3 py-2">{{ t.memo }}</td>
+          <td class="px-3 py-2 whitespace-nowrap">{{ t.created_at|date:'Y-m-d H:i:s' }}</td>
+        </tr>
+        {% empty %}
+        <tr><td class="px-3 py-3 text-sm text-gray-500" colspan="7">{% trans "No transactions" %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if current.kind == 'ISSUER' %}
+    <p class="mt-3"><a class="text-indigo-600 hover:text-indigo-500" href="/mint/{{ current.issued_coin.id }}">{% trans "Mint" %} {{ current.issued_coin.name }}</a></p>
+  {% endif %}
+
+{% else %}
+  <p class="text-sm text-gray-600">{% trans "No accounts yet. Create a coin to get an ISSUER account or register/log in." %}</p>
+{% endif %}
+
+{% endblock %}

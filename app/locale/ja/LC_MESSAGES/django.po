@@ -1,0 +1,264 @@
+# Japanese translations for KitsuneCoin
+msgid ""
+msgstr ""
+"Project-Id-Version: kitsunecoin 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-31 22:06+0000\n"
+"PO-Revision-Date: 2025-09-01 00:00+0000\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: app/templates/web/auth_login.html:4 app/templates/web/auth_login.html:27
+#: app/templates/web/base.html:56 app/templates/web/base.html:100
+#: app/templates/web/base.html:114
+msgid "Login"
+msgstr "ログイン"
+
+# Login
+#: app/templates/web/auth_login.html:9
+msgid "Login form"
+msgstr "ログインフォーム"
+
+#: app/templates/web/auth_login.html:11
+msgid "UUID (Your ID)"
+msgstr "UUID（あなたのID）"
+
+#: app/templates/web/auth_login.html:16
+msgid "Paste the UUID you received when registering."
+msgstr "登録時に取得したUUIDを入力してください。"
+
+#: app/templates/web/auth_login.html:19 app/templates/web/auth_register.html:16
+msgid "Password"
+msgstr "パスワード"
+
+#: app/templates/web/auth_login.html:25
+msgid "Log in to your account"
+msgstr "アカウントにログイン"
+
+#: app/templates/web/auth_login.html:29
+msgid "Your UUID serves as your login ID."
+msgstr "UUIDがログインIDです。"
+
+# Register
+#: app/templates/web/auth_register.html:4
+msgid "Create User"
+msgstr "ユーザー作成"
+
+#: app/templates/web/auth_register.html:10
+msgid "Your ID (UUID)"
+msgstr "あなたのID（UUID）"
+
+#: app/templates/web/auth_register.html:13
+msgid "Save this ID. It is your login identifier. It cannot be edited."
+msgstr "このIDを保存してください。ログインに使用します（編集不可）。"
+
+#: app/templates/web/auth_register.html:21 app/templates/web/base.html:90
+#: app/templates/web/coin_create.html:20
+msgid "Create"
+msgstr "作成"
+
+#: app/templates/web/auth_register.html:27
+msgid "Account created. You can now"
+msgstr "アカウントを作成しました。"
+
+#: app/templates/web/auth_register.html:27
+msgid "log in"
+msgstr "ログインできます"
+
+# Common
+#: app/templates/web/base.html:8 app/templates/web/base.html:32
+msgid "KitsuneCoin"
+msgstr "KitsuneCoin"
+
+#: app/templates/web/base.html:34
+msgid "Copy ID"
+msgstr ""
+
+#: app/templates/web/base.html:38
+msgid "User"
+msgstr "ユーザー"
+
+#: app/templates/web/base.html:43
+msgid "Current"
+msgstr "現在のアカウント"
+
+#: app/templates/web/base.html:49 app/templates/web/base.html:82
+#: app/templates/web/base.html:107 app/templates/web/home.html:4
+msgid "Home"
+msgstr "ホーム"
+
+#: app/templates/web/base.html:50 app/templates/web/base.html:108
+#: app/templates/web/coin_create.html:4 app/templates/web/coin_create.html:9
+msgid "Create Coin"
+msgstr "コイン作成"
+
+#: app/templates/web/base.html:51 app/templates/web/base.html:86
+#: app/templates/web/base.html:109 app/templates/web/home.html:17
+#: app/templates/web/transfer.html:4
+msgid "Transfer"
+msgstr "送金"
+
+#: app/templates/web/base.html:53 app/templates/web/base.html:95
+#: app/templates/web/base.html:111 app/templates/web/profile.html:4
+msgid "Profile"
+msgstr ""
+
+#: app/templates/web/base.html:54 app/templates/web/base.html:112
+msgid "Logout"
+msgstr "ログアウト"
+
+#: app/templates/web/base.html:57 app/templates/web/base.html:115
+msgid "Register"
+msgstr "登録"
+
+#: app/templates/web/base.html:65
+msgid "Language"
+msgstr "言語"
+
+# Coin create
+#: app/templates/web/coin_create.html:12 app/templates/web/home.html:51
+msgid "Name"
+msgstr "名称"
+
+#: app/templates/web/coin_create.html:14
+msgid "e.g., Fox Coin"
+msgstr ""
+
+#: app/templates/web/coin_create.html:22
+msgid "Name is required."
+msgstr ""
+
+# Home
+#: app/templates/web/home.html:8
+msgid "Account"
+msgstr "アカウント"
+
+#: app/templates/web/home.html:19 app/templates/web/home.html:109
+#: app/templates/web/mint.html:4 app/templates/web/mint.html:19
+msgid "Mint"
+msgstr "ミント"
+
+#: app/templates/web/home.html:23
+msgid "Tip: switch accounts to view different balances."
+msgstr ""
+
+#: app/templates/web/home.html:28
+msgid "Balances"
+msgstr "残高"
+
+#: app/templates/web/home.html:38 app/templates/web/transfer.html:49
+msgid "Send"
+msgstr "送金"
+
+#: app/templates/web/home.html:43
+msgid "No balances yet"
+msgstr "残高がありません"
+
+#: app/templates/web/home.html:52
+#, fuzzy
+#| msgid "Coin"
+msgid "Coin ID"
+msgstr "コイン"
+
+#: app/templates/web/home.html:53
+#, fuzzy
+#| msgid "Balances"
+msgid "Balance"
+msgstr "残高"
+
+#: app/templates/web/home.html:68
+msgid "Recent Transactions"
+msgstr "最近の履歴"
+
+#: app/templates/web/home.html:73
+msgid "Kind"
+msgstr ""
+
+#: app/templates/web/home.html:74 app/templates/web/transfer.html:19
+msgid "Coin"
+msgstr "コイン"
+
+#: app/templates/web/home.html:75
+msgid "From"
+msgstr ""
+
+#: app/templates/web/home.html:76
+msgid "To"
+msgstr ""
+
+#: app/templates/web/home.html:77 app/templates/web/mint.html:9
+#: app/templates/web/transfer.html:37
+msgid "Amount"
+msgstr "数量"
+
+#: app/templates/web/home.html:78
+msgid "Memo"
+msgstr ""
+
+#: app/templates/web/home.html:79
+msgid "Time"
+msgstr ""
+
+#: app/templates/web/home.html:102
+msgid "No transactions"
+msgstr "履歴がありません"
+
+#: app/templates/web/home.html:113
+msgid ""
+"No accounts yet. Create a coin to get an ISSUER account or register/log in."
+msgstr ""
+"まだアカウントがありません。コインを作成して発行者アカウントを作るか、登録/ロ"
+"グインしてください。"
+
+#: app/templates/web/mint.html:14 app/templates/web/transfer.html:43
+msgid "Memo (optional)"
+msgstr "メモ（任意）"
+
+#: app/templates/web/mint.html:16
+msgid "e.g., initial mint"
+msgstr ""
+
+# User
+#: app/templates/web/profile.html:8
+msgid "Display Name"
+msgstr "表示名"
+
+#: app/templates/web/profile.html:10
+msgid "e.g., Tanaka Taro"
+msgstr "例：田中 太郎"
+
+#: app/templates/web/profile.html:13
+msgid "Save"
+msgstr ""
+
+# Transfer
+#: app/templates/web/transfer.html:9
+msgid "From Account"
+msgstr "送金元アカウント"
+
+#: app/templates/web/transfer.html:29
+msgid "To Account (UUID)"
+msgstr "送金先アカウント（UUID）"
+
+#: app/templates/web/transfer.html:33
+msgid "Paste the destination account UUID."
+msgstr "送金先アカウントのUUIDを入力してください。"
+
+#: app/templates/web/transfer.html:45
+#, fuzzy
+#| msgid "e.g., Tanaka Taro"
+msgid "e.g., airdrop"
+msgstr "例：田中 太郎"
+
+#: app/templates/web/transfer.html:50
+msgid "Tip: send from ISSUER to USER after minting."
+msgstr ""
+
+#~ msgid "Ticker"
+#~ msgstr "ティッカー"
+
+#~ msgid "Supply Cap (optional)"
+#~ msgstr "供給上限（任意）"

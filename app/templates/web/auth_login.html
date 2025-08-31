@@ -1,0 +1,32 @@
+{% extends 'web/base.html' %}
+{% load i18n %}
+{% block content %}
+<h2 class="text-2xl font-semibold mb-4">{% trans "Login" %}</h2>
+<div class="max-w-md mx-auto bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 shadow">
+{% if error %}<p class="mb-3 text-sm text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded p-2" role="alert" aria-live="assertive">{{ error }}</p>{% endif %}
+<form method="post" autocomplete="on" aria-describedby="loginHelp" class="space-y-4">{% csrf_token %}
+  <fieldset class="space-y-4">
+    <legend class="sr-only">{% trans "Login form" %}</legend>
+    <div>
+      <label for="uuid" class="block text-sm font-medium text-gray-700">{% trans "UUID (Your ID)" %}</label>
+      <input id="uuid" type="text" name="uuid" value="{{ uuid }}" {% if not uuid %}autofocus{% endif %}
+             placeholder="UUID"
+             autocomplete="username" required aria-required="true" aria-describedby="uuidHelp" {% if error %}aria-invalid="true"{% endif %}
+             class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+      <div id="uuidHelp" class="mt-1 text-xs text-gray-500 dark:text-gray-400">{% trans "Paste the UUID you received when registering." %}</div>
+    </div>
+    <div>
+      <label for="password" class="block text-sm font-medium text-gray-700">{% trans "Password" %}</label>
+      <input id="password" type="password" name="password" {% if uuid %}autofocus{% endif %}
+             autocomplete="current-password" required aria-required="true" {% if error %}aria-invalid="true"{% endif %}
+             class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+    </div>
+  </fieldset>
+  <button type="submit" aria-label="{% trans "Log in to your account" %}"
+          class="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+    {% trans "Login" %}
+  </button>
+  <p id="loginHelp" class="text-xs text-gray-500 mt-1">{% trans "Your UUID serves as your login ID." %}</p>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Environments
+.venv/
+venv/
+.env
+.env.*
+
+# Django
+db.sqlite3
+*.sqlite3
+
+# i18n compiled catalogs
+*.mo
+
+# Test & coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Lint caches
+.ruff_cache/
+.mypy_cache/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Editors/IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Collected static files (via collectstatic)
+/static/
+
+# Node (if present)
+node_modules/

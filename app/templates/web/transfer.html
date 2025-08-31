@@ -1,0 +1,53 @@
+{% extends 'web/base.html' %}
+{% load i18n %}
+{% block content %}
+<h2 class="text-2xl font-semibold mb-4">{% trans "Transfer" %}</h2>
+{% if error %}<p class="mb-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded p-2" role="alert">{{ error }}</p>{% endif %}
+<div class="max-w-lg mx-auto bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 shadow">
+<form method="post" class="space-y-4">{% csrf_token %}
+  <div>
+    <label for="from_account" class="block text-sm font-medium text-gray-700">{% trans "From Account" %}</label>
+    <select id="from_account" name="from_account" required aria-required="true"
+            class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+      {% for a in accounts %}
+        <option value="{{ a.id }}" {% if selected_from_id and a.id|stringformat:'s' == selected_from_id %}selected{% endif %}>{{ a.kind }} - {{ a.display_name }} ({{ a.id }})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div>
+    <label for="coin_id" class="block text-sm font-medium text-gray-700">{% trans "Coin" %}</label>
+    <select id="coin_id" name="coin_id" required aria-required="true"
+            class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+      {% for c in coins %}
+        <option value="{{ c.id }}" {% if selected_coin_id and c.id|stringformat:'s' == selected_coin_id %}selected{% endif %}>{{ c.name }} — {{ c.id }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div>
+    <label for="to_account" class="block text-sm font-medium text-gray-700">{% trans "To Account (UUID)" %}</label>
+    <input id="to_account" type="text" name="to_account" inputmode="text" required aria-required="true" aria-describedby="toHelp"
+           placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+           class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+    <div id="toHelp" class="mt-1 text-xs text-gray-500">{% trans "Paste the destination account UUID." %}</div>
+  </div>
+
+  <div>
+    <label for="amount" class="block text-sm font-medium text-gray-700">{% trans "Amount" %}</label>
+    <input id="amount" type="number" name="amount" min="1" required aria-required="true"
+           class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+  </div>
+
+  <div>
+    <label for="memo" class="block text-sm font-medium text-gray-700">{% trans "Memo (optional)" %}</label>
+    <input id="memo" type="text" name="memo"
+           placeholder="{% trans 'e.g., airdrop' %}"
+           class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+  </div>
+
+  <button type="submit" class="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">{% trans "Send" %}</button>
+  <p class="text-xs text-gray-500"><small>{% trans "Tip: send from ISSUER to USER after minting." %}</small></p>
+</form>
+</div>
+{% endblock %}
